@@ -73,7 +73,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links — Responsive spacing and nowrap */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-black/[0.03] border border-black/5 rounded-full px-2.5 py-1.5 shrink-0">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 bg-black/[0.03] border border-black/5 rounded-full px-2 py-1 xl:px-2.5 xl:py-1.5 shrink-0">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
 
@@ -81,16 +81,16 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative text-[11px] xl:text-xs font-semibold px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`relative text-[11px] xl:text-xs font-semibold px-2 xl:px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-ink bg-white shadow-sm'
                       : 'text-zinc-600 hover:text-ink hover:bg-white/70'
                   }`}
                 >
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-1 xl:gap-1.5">
                     <span>{link.name}</span>
                     {link.isBadge && (
-                      <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white shadow-sm">
+                      <span className="text-[8px] xl:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white shadow-sm">
                         {link.isBadge}
                       </span>
                     )}
@@ -104,7 +104,7 @@ export default function Navbar() {
           <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
             <Link
               to="/#locations"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-700 hover:text-ink px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-zinc-700 hover:text-ink px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
             >
               <MapPin className="w-3.5 h-3.5 text-q-blue shrink-0" />
               <span>Locate ATM</span>

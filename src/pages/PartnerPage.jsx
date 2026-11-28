@@ -109,10 +109,10 @@ export default function PartnerPage() {
 
       {/* 2. Partner Economics Breakdown (3-column cards) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-3xl bg-mist border-2 border-black space-y-3">
+        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-none snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0">
+          <div className="w-[85vw] sm:w-[320px] md:w-auto shrink-0 snap-center p-6 sm:p-8 rounded-3xl bg-mist border-2 border-black space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-q-orange">High Margins</span>
-            <h3 className="font-heading font-black text-2xl text-ink">
+            <h3 className="font-heading font-black text-xl sm:text-2xl text-ink">
               ₹0.62 Cost vs ₹3-5 Retail
             </h3>
             <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
@@ -120,9 +120,9 @@ export default function PartnerPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-ink text-white border-2 border-black space-y-3">
+          <div className="w-[85vw] sm:w-[320px] md:w-auto shrink-0 snap-center p-6 sm:p-8 rounded-3xl bg-ink text-white border-2 border-black space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-q-cyan">No Staff Hassle</span>
-            <h3 className="font-heading font-black text-2xl text-white">
+            <h3 className="font-heading font-black text-xl sm:text-2xl text-white">
               Zero Employee Payroll
             </h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -130,9 +130,9 @@ export default function PartnerPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-mist border-2 border-black space-y-3">
+          <div className="w-[85vw] sm:w-[320px] md:w-auto shrink-0 snap-center p-6 sm:p-8 rounded-3xl bg-mist border-2 border-black space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-q-pink">Fast Breakeven</span>
-            <h3 className="font-heading font-black text-2xl text-ink">
+            <h3 className="font-heading font-black text-xl sm:text-2xl text-ink">
               3 to 5 Months Payback
             </h3>
             <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
@@ -231,11 +231,11 @@ export default function PartnerPage() {
           className="mb-16"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="flex md:grid md:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-none snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0">
           {PARTNER_STEPS.map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-3xl bg-mist border-2 border-black flex flex-col justify-between"
+              className="w-[80vw] sm:w-[280px] md:w-auto shrink-0 snap-center p-6 rounded-3xl bg-mist border-2 border-black flex flex-col justify-between"
             >
               <div>
                 <div className="w-10 h-10 rounded-2xl bg-ink text-white font-heading font-black text-sm flex items-center justify-center mb-4">

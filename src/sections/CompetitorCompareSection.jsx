@@ -65,7 +65,7 @@ const COMPARISON_DATA = [
 
 export default function CompetitorCompareSection() {
   return (
-    <section id="compare" className="py-20 md:py-28 bg-white border-b border-black/10 overflow-hidden relative">
+    <section id="compare" className="py-16 md:py-28 bg-white border-b border-black/10 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading with Typewriter */}
@@ -75,12 +75,12 @@ export default function CompetitorCompareSection() {
           gradientWord="Alternative."
           subtitle="Compare Quantan head-to-head with competitor kiosks like QwikPrint, PrintBuddy, and traditional photocopy shops across speed, security, and partner margins."
           align="center"
-          className="mb-14"
+          className="mb-8 sm:mb-14"
         />
 
-        {/* Highlight Winner Card Banner Sliding from LEFT */}
-        <ScrollSlideIn direction="left" distance={60} duration={0.6} className="mb-10">
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-q-orange/10 via-q-pink/10 to-q-purple/10 border-2 border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Highlight Winner Card Banner */}
+        <ScrollSlideIn direction="left" distance={50} duration={0.6} className="mb-6 sm:mb-10">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-q-orange/10 via-q-pink/10 to-q-purple/10 border-2 border-black/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-q-orange to-q-pink text-white flex items-center justify-center shrink-0 shadow-md">
                 <Trophy className="w-5 h-5" />
@@ -95,8 +95,8 @@ export default function CompetitorCompareSection() {
               </div>
             </div>
 
-            <Link to="/store" className="shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-white font-heading font-black text-xs hover:bg-black transition-all shadow-md">
+            <Link to="/store" className="shrink-0 w-full sm:w-auto">
+              <span className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-white font-heading font-black text-xs hover:bg-black transition-all shadow-md">
                 <span>Order Quantan ATM</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
@@ -104,9 +104,9 @@ export default function CompetitorCompareSection() {
           </div>
         </ScrollSlideIn>
 
-        {/* Comparison Table Sliding from RIGHT */}
-        <ScrollSlideIn direction="right" distance={80} duration={0.7} className="hidden md:block">
-          <div className="rounded-3xl border-2 border-black shadow-lg overflow-hidden bg-white">
+        {/* Desktop Comparison Table (Hidden on Mobile) */}
+        <ScrollSlideIn direction="right" distance={70} duration={0.7} className="hidden md:block">
+          <div className="rounded-3xl border-2 border-black shadow-md overflow-hidden bg-white">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-black bg-zinc-50">
@@ -186,46 +186,55 @@ export default function CompetitorCompareSection() {
           </div>
         </ScrollSlideIn>
 
-        {/* Mobile Responsive Cards Comparison */}
-        <div className="md:hidden space-y-4">
-          {COMPARISON_DATA.map((item, idx) => (
-            <ScrollSlideIn
-              key={idx}
-              direction={idx % 2 === 0 ? 'left' : 'right'}
-              distance={40}
-              delay={0.05}
-            >
-              <div className="p-4 rounded-2xl bg-white border-2 border-black shadow-sm space-y-3">
-                <h4 className="font-heading font-black text-sm text-ink pb-2 border-b border-black/10">
-                  {item.feature}
-                </h4>
+        {/* Mobile: Horizontal Swipeable Card Deck (Eliminates long vertical stack!) */}
+        <div className="md:hidden">
+          <div className="flex items-center justify-between mb-3 text-xs font-bold text-zinc-500 px-1">
+            <span>Swipe comparison cards horizontally →</span>
+            <span className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full font-mono">8 Specs</span>
+          </div>
 
-                <div className="p-3 rounded-xl bg-zinc-50 border-2 border-black flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white flex items-center justify-center text-[10px] font-black shrink-0">
-                      Q
+          <div className="flex overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory gap-4 -mx-4 px-4">
+            {COMPARISON_DATA.map((item, idx) => (
+              <div
+                key={idx}
+                className="w-[82vw] sm:w-[320px] shrink-0 snap-center p-5 rounded-3xl bg-white border-2 border-black shadow-sm space-y-3.5 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-2 border-b border-black/10">
+                    <span className="text-[10px] font-mono text-zinc-400">Spec #{idx + 1}</span>
+                    <span className="text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                      Quantan Wins
                     </span>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-q-pink block">Quantan Pro</span>
-                      <span className="text-xs font-black text-ink">{item.quantan}</span>
-                    </div>
                   </div>
-                  <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
+
+                  <h4 className="font-heading font-black text-sm text-ink mt-2">
+                    {item.feature}
+                  </h4>
+
+                  {/* Quantan Result (Highlighted card) */}
+                  <div className="mt-3 p-3.5 rounded-2xl bg-zinc-900 text-white border-2 border-black flex items-center justify-between">
+                    <div>
+                      <span className="text-[9px] uppercase font-bold text-q-cyan block">Quantan Pro</span>
+                      <span className="text-xs font-black text-white">{item.quantan}</span>
+                    </div>
+                    <Check className="w-4 h-4 text-emerald-400 stroke-[3] shrink-0 ml-2" />
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] text-zinc-500 pt-1">
-                  <div className="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
+                {/* Competitors Summary */}
+                <div className="grid grid-cols-2 gap-2 text-[10px] text-zinc-500 pt-1">
+                  <div className="p-2 rounded-xl bg-zinc-50 border border-zinc-200">
                     <span className="font-bold block text-zinc-700">QwikPrint:</span>
-                    <span>{item.qwikprint}</span>
+                    <span className="text-zinc-500">{item.qwikprint}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
+                  <div className="p-2 rounded-xl bg-zinc-50 border border-zinc-200">
                     <span className="font-bold block text-zinc-700">PrintBuddy:</span>
-                    <span>{item.printbuddy}</span>
+                    <span className="text-zinc-500">{item.printbuddy}</span>
                   </div>
                 </div>
               </div>
-            </ScrollSlideIn>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>

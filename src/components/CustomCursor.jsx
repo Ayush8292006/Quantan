@@ -101,7 +101,7 @@ export default function CustomCursor() {
             cx="50"
             cy="50"
             r="44"
-            fill={isHovered ? 'rgba(255, 46, 138, 0.08)' : 'none'}
+            fill="none"
             stroke="url(#cursorGrad)"
             strokeWidth={isHovered ? 4 : 5}
             strokeDasharray={isHovered ? '6 4' : 'none'}

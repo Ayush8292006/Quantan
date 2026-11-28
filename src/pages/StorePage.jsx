@@ -331,14 +331,20 @@ export default function StorePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Mobile Swipe Notice */}
+        <div className="flex md:hidden items-center justify-between mb-3 text-xs font-bold text-zinc-500 px-1">
+          <span>Swipe models horizontally →</span>
+          <span className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full font-mono">3 Models</span>
+        </div>
+
+        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-none snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0">
           {PRODUCTS.map((prod) => {
             const isSelected = selectedModelId === prod.id;
             return (
               <div
                 key={prod.id}
                 onClick={() => handleModelChange(prod.id)}
-                className={`p-6 sm:p-8 rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between cursor-pointer ${
+                className={`w-[85vw] sm:w-[320px] md:w-auto shrink-0 snap-center p-6 sm:p-8 rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                   isSelected
                     ? 'bg-white border-black shadow-xl'
                     : 'bg-white/70 border-black/10 hover:border-black/30 hover:bg-white'

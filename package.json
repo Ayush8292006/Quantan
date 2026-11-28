@@ -19,7 +19,8 @@
     "react-countup": "^6.5.3",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.3.0",
-    "tailwind-merge": "^3.0.2"
+    "tailwind-merge": "^3.0.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.10",

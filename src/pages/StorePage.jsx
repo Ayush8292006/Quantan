@@ -7,7 +7,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Truck,
-  RotateCcw,
+  RotateCw,
   Zap,
   Upload,
   MessageSquare,
@@ -23,12 +23,12 @@ import { PRODUCTS, COLOR_SWATCHES, TRUST_BADGES } from '../data/products';
 import { STORE_FAQS } from '../data/faqs';
 import { submitBookingLead, generateWhatsAppLink, validateIndianPhone, validateEmail, validatePincode } from '../services/booking';
 import GradientButton from '../components/GradientButton';
+import Kiosk3DCanvas from '../components/3d/Kiosk3DCanvas';
 
 export default function StorePage() {
   const [selectedModelId, setSelectedModelId] = useState('pro');
   const [selectedColor, setSelectedColor] = useState(COLOR_SWATCHES[0]);
   const [customLogoPreview, setCustomLogoPreview] = useState(null);
-  const [kioskRotateDeg, setKioskRotateDeg] = useState(0);
 
   // Multi-step booking form state
   const [currentStep, setCurrentStep] = useState(1);
@@ -58,13 +58,11 @@ export default function StorePage() {
 
   const selectedModel = PRODUCTS.find((p) => p.id === selectedModelId) || PRODUCTS[1];
 
-  // Sync model selection with form
   const handleModelChange = (id) => {
     setSelectedModelId(id);
     setFormData((prev) => ({ ...prev, modelId: id }));
   };
 
-  // Logo upload preview
   const handleLogoUpload = (e) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -73,7 +71,6 @@ export default function StorePage() {
     }
   };
 
-  // Step Validation
   const validateStep = (step) => {
     const errors = {};
 
@@ -109,7 +106,6 @@ export default function StorePage() {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  // Form Submission
   const handleSubmitBooking = async (e) => {
     e.preventDefault();
     if (!validateStep(3)) {
@@ -127,7 +123,6 @@ export default function StorePage() {
 
       setBookingSuccess(result);
 
-      // Trigger Confetti Celebration!
       try {
         confetti({
           particleCount: 120,
@@ -150,107 +145,44 @@ export default function StorePage() {
   };
 
   return (
-    <div className="pt-24 pb-20 bg-mist/40 min-h-screen">
+    <div className="pt-24 pb-20 bg-[#FAFAFA] min-h-screen">
       
-      {/* 1. Hero Apple-Style Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-black/5 text-ink border border-black/10 mb-4"
-        >
+      {/* 1. Header */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-black/5 text-ink border border-black/10 mb-4">
           <Sparkles className="w-3.5 h-3.5 text-q-pink" />
           <span>Quantan Direct Hardware Store</span>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="font-heading font-black text-4xl sm:text-6xl text-ink tracking-tight"
-        >
+        <h1 className="font-heading font-black text-4xl sm:text-6xl text-ink tracking-tight">
           Own the Machine. <br className="hidden sm:inline" />
           <span className="text-gradient">Automate Your Revenue.</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mt-4 text-base sm:text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed"
-        >
-          Select from our three commercial self-service kiosks. Free pan-India doorstep delivery, lifetime cloud access, and zero revenue sharing.
-        </motion.p>
+        <p className="mt-4 text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed font-normal">
+          Select from our three commercial self-service kiosks. Free pan-India doorstep delivery, lifetime cloud telemetry access, and zero revenue sharing.
+        </p>
       </section>
 
-      {/* 2. Interactive 3D Kiosk Showcase & Customization Configurator */}
+      {/* 2. Real 3D Interactive Kiosk Studio & Customization Configurator */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="bg-white rounded-3xl border-2 border-black shadow-xl p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
-            {/* Left: Interactive 3D Rotatable Kiosk Viewer */}
-            <div className="lg:col-span-6 flex flex-col items-center justify-center p-6 bg-mist/60 rounded-3xl border border-black/10 relative overflow-hidden min-h-[460px]">
-              
-              {/* Background Glow matching selected model accent */}
-              <div
-                className="absolute w-72 h-72 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500"
-                style={{ backgroundColor: selectedModel.colorAccent }}
-              />
+            {/* Left: 3D Interactive WebGL Orbit Canvas */}
+            <div className="lg:col-span-6 flex flex-col items-center justify-center p-4 bg-zinc-50 rounded-3xl border border-black/10 relative overflow-hidden min-h-[480px]">
+              <div className="w-full h-[440px] flex items-center justify-center relative">
+                <Kiosk3DCanvas
+                  baseColor={selectedColor.hex}
+                  interactive={true}
+                  autoRotate={false}
+                />
+              </div>
 
-              {/* Kiosk Mockup with Custom Color & Custom Logo Overlay */}
-              <motion.div
-                key={selectedModel.id}
-                animate={{ rotateY: kioskRotateDeg }}
-                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="relative z-10 flex flex-col items-center cursor-grab active:cursor-grabbing"
-              >
-                <div className="relative">
-                  <img
-                    src={selectedModel.image}
-                    alt={selectedModel.name}
-                    className="w-64 sm:w-80 max-h-[440px] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.2)]"
-                  />
-
-                  {/* Brand Logo Upload Preview Placed on Kiosk Body */}
-                  {customLogoPreview && (
-                    <div className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/95 rounded-xl border border-black/20 p-1 flex items-center justify-center shadow-md">
-                      <img
-                        src={customLogoPreview}
-                        alt="Custom Branding"
-                        className="max-h-full max-w-full object-contain"
-                      />
-                    </div>
-                  )}
-
-                  {/* Model Tag */}
-                  <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-ink text-white font-heading font-black text-xs px-3.5 py-1 rounded-full shadow-lg border border-white/20 whitespace-nowrap">
-                    {selectedModel.name} • {selectedColor.name}
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Angle Rotation Controls */}
-              <div className="mt-8 pt-4 border-t border-black/5 flex items-center gap-3 text-xs font-bold text-zinc-500">
-                <span>View Angle:</span>
-                <div className="flex gap-2">
-                  {[
-                    { label: 'Front Perspective', deg: 0 },
-                    { label: 'Slight Left', deg: -12 },
-                    { label: 'Slight Right', deg: 12 },
-                  ].map((angle, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setKioskRotateDeg(angle.deg)}
-                      className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all ${
-                        kioskRotateDeg === angle.deg
-                          ? 'bg-ink text-white shadow-sm'
-                          : 'bg-white text-zinc-600 hover:bg-zinc-200'
-                      }`}
-                    >
-                      {angle.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-2 text-center">
+                <span className="text-[11px] font-mono text-zinc-500 bg-white px-3 py-1 rounded-full border border-black/10">
+                  🖱️ Click & Drag to Orbit 360° • Live RAL Color Render
+                </span>
               </div>
             </div>
 
@@ -269,7 +201,7 @@ export default function StorePage() {
               </div>
 
               {/* Price & ROI Strip */}
-              <div className="p-5 rounded-2xl bg-mist border-2 border-black flex flex-wrap items-baseline justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-zinc-50 border-2 border-black flex flex-wrap items-baseline justify-between gap-4">
                 <div>
                   <span className="text-xs text-zinc-500 font-bold uppercase">Cash Price (Excl. GST)</span>
                   <div className="flex items-baseline gap-2">
@@ -299,15 +231,15 @@ export default function StorePage() {
               {/* RAL Color Swatches Selector */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-ink">Chassis Powder Coat Color:</span>
-                  <span className="text-zinc-500">{selectedColor.name}</span>
+                  <span className="text-ink">3D Chassis Powder Coat Finish:</span>
+                  <span className="text-zinc-600">{selectedColor.name}</span>
                 </div>
                 <div className="flex gap-3">
                   {COLOR_SWATCHES.map((swatch, idx) => (
                     <button
                       key={idx}
                       onClick={() => setSelectedColor(swatch)}
-                      className={`w-10 h-10 rounded-2xl transition-all flex items-center justify-center ${
+                      className={`w-10 h-10 rounded-2xl transition-all flex items-center justify-center cursor-pointer ${
                         selectedColor.name === swatch.name
                           ? 'ring-2 ring-black ring-offset-2 scale-110 shadow-md'
                           : 'opacity-85 hover:opacity-100 hover:scale-105'
@@ -335,7 +267,7 @@ export default function StorePage() {
                 <div className="flex items-center justify-between text-xs font-bold text-ink">
                   <span className="flex items-center gap-1.5">
                     <Upload className="w-3.5 h-3.5 text-q-blue" />
-                    <span>Upload Your Brand Logo for Kiosk Wrap</span>
+                    <span>Upload Your Brand Logo for Front Wrap</span>
                   </span>
                   {customLogoPreview && (
                     <button
@@ -353,7 +285,7 @@ export default function StorePage() {
                   className="block w-full text-xs text-zinc-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-ink file:text-white hover:file:bg-zinc-800 cursor-pointer"
                 />
                 <p className="text-[11px] text-zinc-400">
-                  Optional. Preview your university, hospital, or shop emblem live on the kiosk facade.
+                  Optional. Submit your university, hospital, or shop emblem for complimentary vinyl branding.
                 </p>
               </div>
 
@@ -361,7 +293,7 @@ export default function StorePage() {
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={scrollToBooking}
-                  className="flex-1 py-3.5 px-6 rounded-2xl bg-ink hover:bg-black text-white font-heading font-black text-sm shadow-xl flex items-center justify-center gap-2 transition-all hover:scale-102 active:scale-98"
+                  className="flex-1 py-3.5 px-6 rounded-2xl bg-ink hover:bg-black text-white font-heading font-black text-sm shadow-xl flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer"
                 >
                   <span>Book {selectedModel.name}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -375,7 +307,7 @@ export default function StorePage() {
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3.5 px-6 rounded-2xl border-2 border-black bg-white hover:bg-mist text-ink font-heading font-bold text-sm flex items-center justify-center gap-2 transition-all hover:scale-102 active:scale-98"
+                  className="py-3.5 px-6 rounded-2xl border-2 border-black bg-white hover:bg-zinc-100 text-ink font-heading font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-98"
                 >
                   <MessageSquare className="w-4 h-4 text-emerald-600" />
                   <span>WhatsApp Inquiry</span>
@@ -408,8 +340,8 @@ export default function StorePage() {
                 onClick={() => handleModelChange(prod.id)}
                 className={`p-6 sm:p-8 rounded-3xl border-2 transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? 'bg-white border-black shadow-2xl scale-[1.02]'
-                    : 'bg-white/70 border-black/10 hover:border-black/40 hover:bg-white'
+                    ? 'bg-white border-black shadow-xl'
+                    : 'bg-white/70 border-black/10 hover:border-black/30 hover:bg-white'
                 }`}
               >
                 <div>
@@ -452,7 +384,6 @@ export default function StorePage() {
                     </span>
                   </div>
 
-                  {/* Bullet Specs */}
                   <ul className="mt-6 space-y-2 text-xs text-zinc-600">
                     <li className="flex items-center gap-2">
                       <Zap className="w-3.5 h-3.5 text-q-orange shrink-0" />
@@ -495,15 +426,15 @@ export default function StorePage() {
         </div>
       </section>
 
-      {/* 4. Animated Comparison Spec Table */}
+      {/* 4. Side-by-Side Comparison Spec Table */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="bg-white rounded-3xl border-2 border-black p-6 sm:p-10 shadow-lg overflow-x-auto">
+        <div className="bg-white rounded-3xl border-2 border-black p-6 sm:p-10 shadow-sm overflow-x-auto">
           <div className="mb-6">
             <h3 className="font-heading font-black text-2xl text-ink">
               Side-by-Side Model Comparison
             </h3>
             <p className="text-xs text-zinc-500 font-medium">
-              Transparent specifications and hardware metrics for each unit.
+              Transparent hardware specifications and consumable operating metrics.
             </p>
           </div>
 
@@ -515,7 +446,7 @@ export default function StorePage() {
                   <th
                     key={p.id}
                     className={`py-3 px-4 font-heading font-black ${
-                      p.id === selectedModelId ? 'text-q-pink bg-mist/70 rounded-t-xl' : 'text-ink'
+                      p.id === selectedModelId ? 'text-q-pink bg-zinc-100 rounded-t-xl' : 'text-ink'
                     }`}
                   >
                     {p.name}
@@ -527,7 +458,7 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Hardware Cash Price</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 font-black ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 font-black ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     {p.priceFormatted}
                   </td>
                 ))}
@@ -535,7 +466,7 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Printing Engine</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     {p.printEngine}
                   </td>
                 ))}
@@ -543,7 +474,7 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Speed (PPM)</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 font-bold ${p.id === selectedModelId ? 'bg-mist/70 text-q-blue' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 font-bold ${p.id === selectedModelId ? 'bg-zinc-100 text-q-blue' : ''}`}>
                     {p.speedPpm}
                   </td>
                 ))}
@@ -551,31 +482,23 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Paper Capacity</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     {p.paperCapacity}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="py-3 px-4 font-bold text-zinc-700">Color Printing</td>
+                <td className="py-3 px-4 font-bold text-zinc-700">Color Capability</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     {p.colorCapability}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-bold text-zinc-700">Touch Display Screen</td>
-                {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
-                    {p.touchScreen}
                   </td>
                 ))}
               </tr>
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Cost per B/W Sheet</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 font-bold text-emerald-600 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 font-bold text-emerald-600 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     {p.printCostBw}
                   </td>
                 ))}
@@ -583,7 +506,7 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Software Access & Telemetry</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     Lifetime Cloud Dashboard Included
                   </td>
                 ))}
@@ -591,7 +514,7 @@ export default function StorePage() {
               <tr>
                 <td className="py-3 px-4 font-bold text-zinc-700">Delivery & Setup</td>
                 {PRODUCTS.map((p) => (
-                  <td key={p.id} className={`py-3 px-4 font-bold text-emerald-600 ${p.id === selectedModelId ? 'bg-mist/70' : ''}`}>
+                  <td key={p.id} className={`py-3 px-4 font-bold text-emerald-600 ${p.id === selectedModelId ? 'bg-zinc-100' : ''}`}>
                     Free Pan-India Doorstep Delivery
                   </td>
                 ))}
@@ -605,7 +528,7 @@ export default function StorePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {TRUST_BADGES.map((b, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-white border-2 border-black/10 text-center space-y-1">
+            <div key={idx} className="p-4 rounded-2xl bg-white border border-black/10 text-center space-y-1">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 mx-auto" />
               <h4 className="font-heading font-black text-xs text-ink">{b.title}</h4>
               <p className="text-[10px] text-zinc-500 leading-tight">{b.desc}</p>
@@ -614,11 +537,10 @@ export default function StorePage() {
         </div>
       </section>
 
-      {/* 6. Multi-Step Booking / Order Form */}
+      {/* 6. Multi-Step Booking Form */}
       <section ref={bookingFormRef} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="bg-white rounded-3xl border-2 border-black shadow-2xl p-6 sm:p-10 relative overflow-hidden">
+        <div className="bg-white rounded-3xl border-2 border-black shadow-xl p-6 sm:p-10 relative overflow-hidden">
           
-          {/* Header */}
           <div className="text-center max-w-xl mx-auto mb-8">
             <span className="text-xs font-bold uppercase tracking-wider text-q-pink">
               Direct Manufacturer Booking
@@ -631,7 +553,6 @@ export default function StorePage() {
             </p>
           </div>
 
-          {/* Progress Bar with Step Indicator */}
           <div className="mb-8">
             <div className="flex items-center justify-between text-xs font-bold mb-2 text-zinc-400">
               <span className={currentStep >= 1 ? 'text-q-orange' : ''}>1. Model</span>
@@ -639,7 +560,7 @@ export default function StorePage() {
               <span className={currentStep >= 3 ? 'text-q-magenta' : ''}>3. Contact</span>
               <span className={currentStep >= 4 ? 'text-q-purple' : ''}>4. Review</span>
             </div>
-            <div className="w-full h-2.5 bg-mist rounded-full overflow-hidden border border-black/10">
+            <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden border border-black/10">
               <motion.div
                 className="h-full bg-gradient-to-r from-q-orange via-q-pink to-q-purple rounded-full"
                 animate={{ width: `${(currentStep / 4) * 100}%` }}
@@ -648,22 +569,19 @@ export default function StorePage() {
             </div>
           </div>
 
-          {/* Success State Animation */}
           {bookingSuccess ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               className="text-center py-10 space-y-6"
             >
-              <div className="relative w-24 h-24 mx-auto">
-                <div className="w-24 h-24 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto border-2 border-emerald-500 shadow-xl">
-                  <Printer className="w-12 h-12 animate-pulse" />
-                </div>
+              <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto border-2 border-emerald-500">
+                <Printer className="w-10 h-10" />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-                  Booking Request Received ✓
+                  Booking Request Registered ✓
                 </span>
                 <h3 className="font-heading font-black text-2xl sm:text-3xl text-ink">
                   Congratulations, {formData.name || 'Partner'}!
@@ -673,15 +591,10 @@ export default function StorePage() {
                 </p>
               </div>
 
-              {/* Printed Paper Ticket Animation */}
-              <div className="max-w-sm mx-auto p-4 rounded-2xl bg-mist border-2 border-dashed border-black/30 text-left text-xs space-y-2">
+              <div className="max-w-sm mx-auto p-4 rounded-2xl bg-zinc-50 border-2 border-dashed border-black/30 text-left text-xs space-y-2">
                 <div className="flex justify-between font-bold border-b border-black/10 pb-2">
                   <span>Selected Model:</span>
-                  <span className="text-q-pink">{selectedModel.name}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Quantity:</span>
-                  <span className="font-bold">{formData.quantity} unit(s)</span>
+                  <span className="text-q-pink">{selectedModel.name} ({formData.quantity} unit)</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Installation City:</span>
@@ -693,7 +606,6 @@ export default function StorePage() {
                 </div>
               </div>
 
-              {/* Instant WhatsApp Continuation Button */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                 <a
                   href={generateWhatsAppLink({
@@ -723,7 +635,6 @@ export default function StorePage() {
               </div>
             </motion.div>
           ) : (
-            /* Form Steps */
             <form onSubmit={handleSubmitBooking}>
               <AnimatePresence mode="wait">
                 
@@ -747,7 +658,7 @@ export default function StorePage() {
                             onClick={() => handleModelChange(prod.id)}
                             className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                               selectedModelId === prod.id
-                                ? 'bg-mist border-black shadow-md'
+                                ? 'bg-zinc-50 border-black shadow-md'
                                 : 'bg-white border-black/10 hover:border-black/30'
                             }`}
                           >
@@ -779,7 +690,7 @@ export default function StorePage() {
                       <button
                         type="button"
                         onClick={nextStep}
-                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all"
+                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all cursor-pointer"
                       >
                         <span>Next: Location Details</span>
                         <ArrowRight className="w-4 h-4" />
@@ -859,14 +770,14 @@ export default function StorePage() {
                       <button
                         type="button"
                         onClick={prevStep}
-                        className="text-xs font-bold text-zinc-500 hover:text-ink"
+                        className="text-xs font-bold text-zinc-500 hover:text-ink cursor-pointer"
                       >
                         ← Back
                       </button>
                       <button
                         type="button"
                         onClick={nextStep}
-                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all"
+                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all cursor-pointer"
                       >
                         <span>Next: Contact Info</span>
                         <ArrowRight className="w-4 h-4" />
@@ -909,7 +820,7 @@ export default function StorePage() {
                         </label>
                         <input
                           type="tel"
-                          placeholder="10-digit number (e.g. 9876543210)"
+                          placeholder="10-digit number"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className={`w-full p-3 rounded-xl border-2 font-medium text-sm outline-none ${
@@ -959,14 +870,14 @@ export default function StorePage() {
                       <button
                         type="button"
                         onClick={prevStep}
-                        className="text-xs font-bold text-zinc-500 hover:text-ink"
+                        className="text-xs font-bold text-zinc-500 hover:text-ink cursor-pointer"
                       >
                         ← Back
                       </button>
                       <button
                         type="button"
                         onClick={nextStep}
-                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all"
+                        className="px-6 py-3 rounded-2xl bg-ink text-white font-heading font-black text-xs flex items-center gap-2 hover:bg-zinc-800 transition-all cursor-pointer"
                       >
                         <span>Next: Review & Submit</span>
                         <ArrowRight className="w-4 h-4" />
@@ -984,7 +895,7 @@ export default function StorePage() {
                     exit={{ opacity: 0, x: -20 }}
                     className="space-y-6"
                   >
-                    <div className="p-4 rounded-2xl bg-mist border border-black/10 space-y-2 text-xs">
+                    <div className="p-4 rounded-2xl bg-zinc-50 border border-black/10 space-y-2 text-xs">
                       <div className="flex justify-between font-bold">
                         <span>Selected Model:</span>
                         <span className="text-q-pink">{selectedModel.name} ({formData.quantity} unit)</span>
@@ -1015,24 +926,11 @@ export default function StorePage() {
                       </select>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-bold uppercase text-ink mb-1">
-                        Additional Notes / RFP Details (Optional):
-                      </label>
-                      <textarea
-                        rows={2}
-                        placeholder="Any questions on power socket, internet, or space requirements..."
-                        value={formData.notes}
-                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        className="w-full p-3 rounded-xl border-2 border-black/15 font-medium text-xs focus:border-black outline-none"
-                      />
-                    </div>
-
                     <div className="pt-4 flex items-center justify-between">
                       <button
                         type="button"
                         onClick={prevStep}
-                        className="text-xs font-bold text-zinc-500 hover:text-ink"
+                        className="text-xs font-bold text-zinc-500 hover:text-ink cursor-pointer"
                       >
                         ← Back
                       </button>
@@ -1040,7 +938,7 @@ export default function StorePage() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="px-8 py-4 rounded-2xl bg-gradient-to-r from-q-orange via-q-pink to-q-purple text-white font-heading font-black text-sm shadow-xl flex items-center gap-2 transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                        className="px-8 py-4 rounded-2xl bg-gradient-to-r from-q-orange via-q-pink to-q-purple text-white font-heading font-black text-sm shadow-xl flex items-center gap-2 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer"
                       >
                         {isSubmitting ? (
                           <span>Submitting Request...</span>
@@ -1089,7 +987,7 @@ export default function StorePage() {
 
         <button
           onClick={scrollToBooking}
-          className="px-5 py-2.5 rounded-xl bg-ink text-white font-heading font-black text-xs shadow-md"
+          className="px-5 py-2.5 rounded-xl bg-ink text-white font-heading font-black text-xs shadow-md cursor-pointer"
         >
           Book Now
         </button>

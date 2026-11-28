@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, MapPin, Sparkles, Phone, MessageSquare } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MapPin, Sparkles, MessageSquare, Volume2, VolumeX } from 'lucide-react';
 import QuantanLogo from './QuantanLogo';
 
 export default function Navbar() {
@@ -15,18 +15,18 @@ export default function Navbar() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      if (currentScrollY > 40) {
+      if (currentScrollY > 20) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
       }
 
-      // Hide on scroll down, show on scroll up
+      // Hide on scroll down, show on scroll up smoothly
       if (currentScrollY > 150) {
         if (currentScrollY > lastScrollY && !mobileMenuOpen) {
-          setIsVisible(false); // scrolling down
+          setIsVisible(false);
         } else {
-          setIsVisible(true); // scrolling up
+          setIsVisible(true);
         }
       } else {
         setIsVisible(true);
@@ -47,8 +47,9 @@ export default function Navbar() {
   const navLinks = [
     { name: 'How It Works', path: '/#how-it-works' },
     { name: 'Features', path: '/#why-quantan' },
+    { name: 'Compare', path: '/#compare' },
     { name: 'Find Kiosk', path: '/#locations' },
-    { name: 'Partner & ROI', path: '/partner', highlight: false },
+    { name: 'Partner & ROI', path: '/partner' },
     { name: 'Quantan Store', path: '/store', isBadge: 'NEW' },
     { name: 'Contact', path: '/contact' },
   ];
@@ -60,37 +61,36 @@ export default function Navbar() {
           isVisible ? 'translate-y-0' : '-translate-y-full'
         } ${
           isScrolled
-            ? 'bg-white/85 backdrop-blur-md border-b border-black/10 py-3 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.06)]'
-            : 'bg-transparent py-5'
+            ? 'bg-white/90 backdrop-blur-xl border-b border-black/10 py-2.5 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.07)]'
+            : 'bg-transparent py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="group flex items-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
+          
+          {/* Brand Logo */}
+          <Link to="/" className="group flex items-center shrink-0">
             <QuantanLogo size="default" />
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-1.5 bg-black/[0.03] border border-black/5 rounded-full px-3 py-1.5">
+          {/* Desktop Nav Links — Responsive spacing and nowrap */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-black/[0.03] border border-black/5 rounded-full px-2.5 py-1.5 shrink-0">
             {navLinks.map((link) => {
-              const isStore = link.path === '/store';
-              const isPartner = link.path === '/partner';
               const isActive = location.pathname === link.path;
 
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative text-xs font-semibold px-3 py-1.5 rounded-full transition-all duration-200 ${
+                  className={`relative text-[11px] xl:text-xs font-semibold px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-ink bg-white shadow-sm'
-                      : 'text-zinc-600 hover:text-ink hover:bg-white/60'
+                      : 'text-zinc-600 hover:text-ink hover:bg-white/70'
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
-                    {link.name}
+                    <span>{link.name}</span>
                     {link.isBadge && (
-                      <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white">
+                      <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white shadow-sm">
                         {link.isBadge}
                       </span>
                     )}
@@ -101,23 +101,23 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
             <Link
               to="/#locations"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-ink px-3 py-2 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-700 hover:text-ink px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
             >
-              <MapPin className="w-3.5 h-3.5 text-q-blue" />
+              <MapPin className="w-3.5 h-3.5 text-q-blue shrink-0" />
               <span>Locate ATM</span>
             </Link>
 
             <Link
               to="/store"
-              className="relative group overflow-hidden rounded-full p-[1.5px] transition-transform duration-200 active:scale-95"
+              className="relative group overflow-hidden rounded-full p-[1.5px] transition-transform duration-200 active:scale-95 shrink-0"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-q-orange via-q-pink to-q-purple rounded-full animate-pulse-subtle" />
-              <span className="relative flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white text-xs font-bold tracking-tight group-hover:bg-opacity-90 transition-all">
+              <span className="relative flex items-center gap-1.5 px-3.5 xl:px-4 py-2 rounded-full bg-ink text-white text-xs font-black tracking-tight group-hover:bg-opacity-90 transition-all whitespace-nowrap">
                 <span>Own a Kiosk</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
               </span>
             </Link>
           </div>
@@ -126,11 +126,16 @@ export default function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
-            className="lg:hidden p-2 rounded-xl text-ink bg-black/5 hover:bg-black/10 transition-colors"
+            className="lg:hidden p-2 rounded-2xl text-ink bg-black/5 hover:bg-black/10 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
+
+        {/* Shimmering Bottom Gradient Border when scrolled */}
+        {isScrolled && (
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-q-orange via-q-pink to-q-purple opacity-40 pointer-events-none" />
+        )}
       </header>
 
       {/* Mobile Drawer Overlay */}
@@ -141,11 +146,11 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl lg:hidden flex flex-col pt-24 pb-8 px-6 overflow-y-auto"
+            className="fixed inset-0 z-40 bg-white/98 backdrop-blur-2xl lg:hidden flex flex-col pt-24 pb-8 px-5 overflow-y-auto"
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-3">
-                Menu
+                Navigation
               </span>
 
               {navLinks.map((link) => (
@@ -153,11 +158,11 @@ export default function Navbar() {
                   key={link.name}
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-3 px-4 rounded-2xl text-lg font-bold text-ink bg-mist hover:bg-q-pink/10 hover:text-q-magenta transition-all"
+                  className="flex items-center justify-between py-3 px-4 rounded-2xl text-base font-bold text-ink bg-mist hover:bg-q-pink/10 hover:text-q-magenta transition-all"
                 >
                   <span>{link.name}</span>
                   {link.isBadge ? (
-                    <span className="text-xs uppercase font-extrabold px-2 py-0.5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white">
+                    <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white">
                       {link.isBadge}
                     </span>
                   ) : (
@@ -166,7 +171,7 @@ export default function Navbar() {
                 </Link>
               ))}
 
-              <div className="h-px bg-zinc-200 my-4" />
+              <div className="h-px bg-zinc-200 my-3" />
 
               <div className="flex flex-col gap-3">
                 <Link
@@ -182,7 +187,7 @@ export default function Navbar() {
                   href="https://wa.me/918805270104"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl border-2 border-black text-ink text-base font-bold bg-white"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl border-2 border-black text-ink text-sm font-bold bg-white"
                 >
                   <MessageSquare className="w-4 h-4 text-emerald-600" />
                   <span>Chat on WhatsApp (+91 88052 70104)</span>
@@ -190,9 +195,9 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="mt-auto pt-8 border-t border-zinc-200 text-center text-xs text-zinc-500">
-              <p>Quantan Innovations Pvt. Ltd.</p>
-              <p className="mt-1">India's Smart Self-Service Printing Kiosks</p>
+            <div className="mt-auto pt-6 border-t border-zinc-200 text-center text-xs text-zinc-500">
+              <p className="font-bold text-ink">Quantan Innovations Pvt. Ltd.</p>
+              <p className="mt-0.5 text-zinc-400">India's Smart Self-Service Printing Kiosks</p>
             </div>
           </motion.div>
         )}

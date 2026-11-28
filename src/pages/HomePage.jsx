@@ -3,7 +3,9 @@ import HeroSection from '../sections/HeroSection';
 import TrustBarSection from '../sections/TrustBarSection';
 import ProblemVsQuantanSection from '../sections/ProblemVsQuantanSection';
 import HowItWorksSection from '../sections/HowItWorksSection';
+import Kiosk3DExplodedSection from '../sections/Kiosk3DExplodedSection';
 import WhyQuantanSection from '../sections/WhyQuantanSection';
+import CompetitorCompareSection from '../sections/CompetitorCompareSection';
 import NumbersSection from '../sections/NumbersSection';
 import TestimonialsSection from '../sections/TestimonialsSection';
 import LocationsSection from '../sections/LocationsSection';
@@ -13,13 +15,12 @@ import FinalCtaSection from '../sections/FinalCtaSection';
 
 export default function HomePage() {
   useEffect(() => {
-    // Scroll to top on mount
     window.scrollTo(0, 0);
   }, []);
 
   return (
     <main className="min-h-screen">
-      {/* 1. Hero */}
+      {/* 1. Hero with Real WebGL 3D Interactive Kiosk */}
       <HeroSection />
 
       {/* 2. Trust Bar */}
@@ -28,28 +29,34 @@ export default function HomePage() {
       {/* 3. The Problem vs Quantan */}
       <ProblemVsQuantanSection />
 
-      {/* 4. How It Works */}
+      {/* 4. How It Works (Scroll-Driven Interactive Journey) */}
       <HowItWorksSection />
 
-      {/* 5. Why Quantan (Feature Bento Grid) */}
+      {/* 5. 3D Architectural Hardware Breakdown (Physical Layer Exploded View) */}
+      <Kiosk3DExplodedSection />
+
+      {/* 6. Why Quantan (Grounded Bento Grid) */}
       <WhyQuantanSection />
 
-      {/* 6. Numbers that Build Trust (Power Navy Section) */}
+      {/* 7. Competitor Comparison Battlecard (vs QwikPrint & PrintBuddy) */}
+      <CompetitorCompareSection />
+
+      {/* 8. Numbers that Build Trust (Power Navy Section) */}
       <NumbersSection />
 
-      {/* 7. Testimonials Wall of Trust */}
+      {/* 9. Testimonials Wall of Trust */}
       <TestimonialsSection />
 
-      {/* 8. Where You'll Find Us + Map */}
+      {/* 10. Where You'll Find Us + Interactive Map */}
       <LocationsSection />
 
-      {/* 9. Earn with Quantan (ROI Calculator) */}
+      {/* 11. Earn with Quantan (ROI Calculator) */}
       <EarnWithQuantanSection />
 
-      {/* 10. FAQ */}
+      {/* 12. FAQ */}
       <FaqSection />
 
-      {/* 11. Final CTA */}
+      {/* 13. Final CTA */}
       <FinalCtaSection />
     </main>
   );

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Navigation, ExternalLink, CheckCircle, Search, Building2, Compass } from 'lucide-react';
+import { Navigation, ExternalLink } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { KIOSK_CITIES, KIOSK_LOCATIONS, USE_CASES } from '../data/kiosks';
+import { ScrollSlideIn } from '../components/ScrollAnimations';
 
 export default function LocationsSection() {
   const [selectedCity, setSelectedCity] = useState('all');
@@ -19,22 +19,22 @@ export default function LocationsSection() {
   });
 
   return (
-    <section id="locations" className="py-20 md:py-28 bg-mist/60 border-b border-black/5 overflow-hidden">
+    <section id="locations" className="py-20 md:py-28 bg-[#FAFAFA] border-b border-black/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Heading */}
+        {/* Section Heading with Typewriter */}
         <SectionHeading
           badge="Live Kiosk Network"
           title="Where You'll Find"
           gradientWord="India's Print ATM."
           subtitle="Explore our active installations in premier universities, engineering colleges, girls hostels, and commercial hubs across India."
           align="center"
-          className="mb-16"
+          className="mb-14"
         />
 
         {/* Use Cases Horizontal Scroll Cards */}
-        <div className="mb-20">
-          <div className="flex items-center justify-between mb-6">
+        <ScrollSlideIn direction="up" distance={50} className="mb-18">
+          <div className="flex items-center justify-between mb-5">
             <h3 className="font-heading font-black text-xl text-ink">
               Where Quantan Fits in Campus & Urban Infrastructure
             </h3>
@@ -43,48 +43,44 @@ export default function LocationsSection() {
             </span>
           </div>
 
-          <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+          <div className="flex gap-5 overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory">
             {USE_CASES.map((useCase, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="w-80 sm:w-96 shrink-0 snap-start p-6 rounded-3xl bg-white border-2 border-black shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="w-80 sm:w-92 shrink-0 snap-start p-6 rounded-3xl bg-white border-2 border-black shadow-sm flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-44 rounded-2xl overflow-hidden mb-5 relative">
+                  <div className="h-40 rounded-2xl overflow-hidden mb-4 relative">
                     <img
                       src={useCase.image}
                       alt={useCase.title}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-ink border border-black/10">
+                    <div className="absolute top-3 left-3 bg-white/90 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider text-ink border border-black/10">
                       {useCase.tag}
                     </div>
                   </div>
 
-                  <h4 className="font-heading font-black text-lg text-ink">
+                  <h4 className="font-heading font-black text-base text-ink">
                     {useCase.title}
                   </h4>
-                  <p className="text-xs font-bold text-q-pink mt-1">
+                  <p className="text-xs font-bold text-q-pink mt-0.5">
                     {useCase.subtitle}
                   </p>
                   <p className="mt-2 text-xs text-zinc-600 leading-relaxed">
                     {useCase.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </div>
+        </ScrollSlideIn>
 
         {/* Interactive India Map & Kiosk Directory */}
-        <div className="bg-white rounded-3xl border-2 border-black shadow-xl p-6 sm:p-10">
+        <div className="bg-white rounded-3xl border-2 border-black shadow-md p-6 sm:p-10">
           
           {/* Header Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-black/10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-black/10">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-q-blue">
                 Live ATM Locator
@@ -100,10 +96,10 @@ export default function LocationsSection() {
                 <button
                   key={city.id}
                   onClick={() => setSelectedCity(city.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     selectedCity === city.id
                       ? 'bg-ink text-white shadow-md'
-                      : 'bg-mist text-zinc-600 hover:bg-zinc-200'
+                      : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
                   }`}
                 >
                   {city.name}
@@ -112,113 +108,86 @@ export default function LocationsSection() {
             </div>
           </div>
 
-          {/* Map + Kiosk List Layout */}
+          {/* Map + Kiosk List Layout Sliding from Left & Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
             
-            {/* Left: Interactive India SVG Map Visual */}
-            <div className="lg:col-span-6 bg-ink rounded-3xl p-6 text-white relative overflow-hidden flex flex-col justify-between min-h-[420px]">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-xs font-mono font-bold text-q-cyan flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  India IoT Node Mesh
-                </span>
-                <span className="text-xs text-zinc-400">Click a node to view</span>
+            {/* Left: Map SLIDES IN FROM LEFT */}
+            <ScrollSlideIn direction="left" distance={70} duration={0.6} className="lg:col-span-6">
+              <div className="bg-ink rounded-3xl p-6 text-white relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <span className="text-xs font-mono font-bold text-q-cyan flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                    India IoT Node Mesh
+                  </span>
+                  <span className="text-xs text-zinc-400">Click node to filter</span>
+                </div>
+
+                <div className="relative my-auto flex items-center justify-center py-6">
+                  <svg
+                    viewBox="0 0 500 560"
+                    className="w-full max-w-[360px] h-auto"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M 220 50 Q 250 30 280 60 L 320 100 Q 380 130 390 180 L 360 210 Q 420 220 440 250 L 400 270 Q 370 300 340 320 L 330 380 Q 300 450 250 520 Q 240 540 230 520 Q 180 430 160 360 L 140 310 Q 90 260 90 230 L 130 200 Q 150 150 170 120 Z"
+                      fill="rgba(255, 255, 255, 0.05)"
+                      stroke="rgba(255, 255, 255, 0.2)"
+                      strokeWidth="2"
+                      strokeDasharray="4 4"
+                    />
+
+                    <line x1="170" y1="120" x2="160" y2="330" stroke="rgba(14, 165, 233, 0.4)" strokeWidth="1.5" />
+                    <line x1="160" y1="330" x2="175" y2="360" stroke="rgba(255, 46, 138, 0.4)" strokeWidth="1.5" />
+                    <line x1="175" y1="360" x2="220" y2="440" stroke="rgba(192, 38, 211, 0.4)" strokeWidth="1.5" />
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('delhi')}>
+                      <circle cx="215" cy="145" r="9" fill="#0EA5E9" fillOpacity="0.4" className="animate-ping" />
+                      <circle cx="215" cy="145" r="5" fill="#0EA5E9" />
+                      <text x="228" y="149" fill="#ffffff" fontSize="11" fontWeight="bold">Delhi NCR</text>
+                    </g>
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('ahmedabad')}>
+                      <circle cx="150" cy="275" r="8" fill="#FF8A00" fillOpacity="0.4" className="animate-ping" />
+                      <circle cx="150" cy="275" r="4.5" fill="#FF8A00" />
+                      <text x="75" y="278" fill="#ffffff" fontSize="10" fontWeight="bold">Ahmedabad</text>
+                    </g>
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('mumbai')}>
+                      <circle cx="160" cy="335" r="9" fill="#FF2E8A" fillOpacity="0.4" className="animate-ping" />
+                      <circle cx="160" cy="335" r="5" fill="#FF2E8A" />
+                      <text x="98" y="338" fill="#ffffff" fontSize="11" fontWeight="bold">Mumbai</text>
+                    </g>
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('pune')}>
+                      <circle cx="178" cy="360" r="12" fill="#C026D3" fillOpacity="0.5" className="animate-ping" />
+                      <circle cx="178" cy="360" r="6" fill="#C026D3" stroke="#fff" strokeWidth="1.5" />
+                      <text x="195" y="364" fill="#22C3EE" fontSize="12" fontWeight="black">Pune (HQ)</text>
+                    </g>
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('hyderabad')}>
+                      <circle cx="235" cy="370" r="8" fill="#22C3EE" fillOpacity="0.4" className="animate-ping" />
+                      <circle cx="235" cy="370" r="4.5" fill="#22C3EE" />
+                      <text x="248" y="374" fill="#ffffff" fontSize="10" fontWeight="bold">Hyderabad</text>
+                    </g>
+
+                    <g className="cursor-pointer" onClick={() => setSelectedCity('bengaluru')}>
+                      <circle cx="215" cy="440" r="9" fill="#7C3AED" fillOpacity="0.4" className="animate-ping" />
+                      <circle cx="215" cy="440" r="5" fill="#7C3AED" />
+                      <text x="230" y="444" fill="#ffffff" fontSize="11" fontWeight="bold">Bengaluru</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                  <span>🟢 High Volume Campus ATM</span>
+                  <span className="text-q-cyan font-bold">100% Active Uptime</span>
+                </div>
               </div>
+            </ScrollSlideIn>
 
-              {/* Simplified India SVG Map Illustration with glowing city nodes */}
-              <div className="relative my-auto flex items-center justify-center py-6">
-                <svg
-                  viewBox="0 0 500 560"
-                  className="w-full max-w-[360px] h-auto drop-shadow-[0_0_25px_rgba(34,195,238,0.2)]"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Stylized India Landmass Outline */}
-                  <path
-                    d="M 220 50 Q 250 30 280 60 L 320 100 Q 380 130 390 180 L 360 210 Q 420 220 440 250 L 400 270 Q 370 300 340 320 L 330 380 Q 300 450 250 520 Q 240 540 230 520 Q 180 430 160 360 L 140 310 Q 90 260 90 230 L 130 200 Q 150 150 170 120 Z"
-                    fill="rgba(255, 255, 255, 0.05)"
-                    stroke="rgba(255, 255, 255, 0.2)"
-                    strokeWidth="2"
-                    strokeDasharray="4 4"
-                  />
-
-                  {/* Connective Glowing Network Lines */}
-                  <line x1="170" y1="120" x2="160" y2="330" stroke="rgba(14, 165, 233, 0.4)" strokeWidth="1.5" />
-                  <line x1="160" y1="330" x2="175" y2="360" stroke="rgba(255, 46, 138, 0.4)" strokeWidth="1.5" />
-                  <line x1="175" y1="360" x2="220" y2="440" stroke="rgba(192, 38, 211, 0.4)" strokeWidth="1.5" />
-                  <line x1="175" y1="360" x2="250" y2="370" stroke="rgba(255, 138, 0, 0.4)" strokeWidth="1.5" />
-
-                  {/* Node: Delhi */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('delhi')}
-                  >
-                    <circle cx="215" cy="145" r="9" fill="#0EA5E9" fillOpacity="0.4" className="animate-ping" />
-                    <circle cx="215" cy="145" r="5" fill="#0EA5E9" />
-                    <text x="228" y="149" fill="#ffffff" fontSize="11" fontWeight="bold">Delhi NCR</text>
-                  </g>
-
-                  {/* Node: Ahmedabad */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('ahmedabad')}
-                  >
-                    <circle cx="150" cy="275" r="8" fill="#FF8A00" fillOpacity="0.4" className="animate-ping" />
-                    <circle cx="150" cy="275" r="4.5" fill="#FF8A00" />
-                    <text x="75" y="278" fill="#ffffff" fontSize="10" fontWeight="bold">Ahmedabad</text>
-                  </g>
-
-                  {/* Node: Mumbai */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('mumbai')}
-                  >
-                    <circle cx="160" cy="335" r="9" fill="#FF2E8A" fillOpacity="0.4" className="animate-ping" />
-                    <circle cx="160" cy="335" r="5" fill="#FF2E8A" />
-                    <text x="98" y="338" fill="#ffffff" fontSize="11" fontWeight="bold">Mumbai</text>
-                  </g>
-
-                  {/* Node: Pune (Headquarters & Hub) */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('pune')}
-                  >
-                    <circle cx="178" cy="360" r="12" fill="#C026D3" fillOpacity="0.5" className="animate-ping" />
-                    <circle cx="178" cy="360" r="6" fill="#C026D3" stroke="#fff" strokeWidth="1.5" />
-                    <text x="195" y="364" fill="#22C3EE" fontSize="12" fontWeight="black">Pune (HQ)</text>
-                  </g>
-
-                  {/* Node: Hyderabad */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('hyderabad')}
-                  >
-                    <circle cx="235" cy="370" r="8" fill="#22C3EE" fillOpacity="0.4" className="animate-ping" />
-                    <circle cx="235" cy="370" r="4.5" fill="#22C3EE" />
-                    <text x="248" y="374" fill="#ffffff" fontSize="10" fontWeight="bold">Hyderabad</text>
-                  </g>
-
-                  {/* Node: Bengaluru */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedCity('bengaluru')}
-                  >
-                    <circle cx="215" cy="440" r="9" fill="#7C3AED" fillOpacity="0.4" className="animate-ping" />
-                    <circle cx="215" cy="440" r="5" fill="#7C3AED" />
-                    <text x="230" y="444" fill="#ffffff" fontSize="11" fontWeight="bold">Bengaluru</text>
-                  </g>
-                </svg>
-              </div>
-
-              {/* Bottom Map Legend */}
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                <span>🟢 High Volume Campus ATM</span>
-                <span className="text-q-cyan font-bold">100% Active Uptime</span>
-              </div>
-            </div>
-
-            {/* Right: Kiosks Directory Cards */}
-            <div className="lg:col-span-6 space-y-4">
+            {/* Right: Kiosks Directory SLIDES IN FROM RIGHT */}
+            <ScrollSlideIn direction="right" distance={70} duration={0.6} className="lg:col-span-6 space-y-3">
               <div className="flex items-center justify-between pb-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                   Showing {filteredKiosks.length} Live ATMs
@@ -241,7 +210,7 @@ export default function LocationsSection() {
                     onClick={() => setActiveKiosk(kiosk)}
                     className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                       activeKiosk.id === kiosk.id
-                        ? 'bg-mist border-black shadow-md'
+                        ? 'bg-zinc-50 border-black shadow-sm'
                         : 'bg-white border-black/10 hover:border-black/30'
                     }`}
                   >
@@ -258,7 +227,7 @@ export default function LocationsSection() {
                         <p className="text-xs text-zinc-500 mt-1 font-medium">
                           {kiosk.area}
                         </p>
-                        <p className="text-[11px] text-zinc-400 mt-1">
+                        <p className="text-[11px] text-zinc-400 mt-0.5">
                           {kiosk.address}
                         </p>
                       </div>
@@ -282,7 +251,7 @@ export default function LocationsSection() {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollSlideIn>
 
           </div>
 

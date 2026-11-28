@@ -24,6 +24,7 @@
     background-color: #FFFFFF;
     color: #0A0A0A;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -45,49 +46,31 @@
     -webkit-text-fill-color: transparent;
   }
 
-  .bg-gradient-quantan {
-    background: linear-gradient(135deg, #FF8A00 0%, #FF2E8A 35%, #C026D3 70%, #7C3AED 100%);
-  }
-
-  .border-gradient {
-    border-image: linear-gradient(135deg, #FF8A00, #FF2E8A, #C026D3, #7C3AED) 1;
-  }
-
   .kiosk-card {
     background: #FFFFFF;
-    border: 2px solid #0A0A0A;
+    border: 1.5px solid #0A0A0A;
     border-radius: 1.5rem;
-    box-shadow: 0 10px 30px -10px rgba(11, 27, 58, 0.08);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    box-shadow: 0 4px 20px -2px rgba(11, 27, 58, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .kiosk-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.18), 0 0 0 2px #0A0A0A;
-  }
-
-  .kiosk-card-dark {
-    background: #0B1B3A;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    border-radius: 1.5rem;
-    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.12), 0 0 0 1.5px #0A0A0A;
   }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #F4F6FA;
 }
 ::-webkit-scrollbar-thumb {
   background: #C026D3;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #FF2E8A;
+  border-radius: 3px;
 }
 
 /* Lenis smooth scroll */
@@ -96,15 +79,6 @@ html.lenis, html.lenis body {
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
 }
 
 /* Reduced motion support */

@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import IntroLoader from './components/IntroLoader';
 import CustomCursor from './components/CustomCursor';
+import MobileQuickBar from './components/MobileQuickBar';
 import HomePage from './pages/HomePage';
 import StorePage from './pages/StorePage';
 import PartnerPage from './pages/PartnerPage';
@@ -63,7 +64,7 @@ export default function App() {
       {/* 1. Intro Animation Loader (draws Q ring <= 1.5s) */}
       {!loaderComplete && <IntroLoader onComplete={() => setLoaderComplete(true)} />}
 
-      {/* 2. Desktop Custom Cursor */}
+      {/* 2. Desktop Custom Cursor (Transparent SVG Gradient Ring) */}
       <CustomCursor />
 
       {/* 3. Sticky Glass Navbar */}
@@ -81,7 +82,10 @@ export default function App() {
         </Routes>
       </div>
 
-      {/* 5. Footer */}
+      {/* 5. Mobile Floating Dock Action Bar */}
+      <MobileQuickBar />
+
+      {/* 6. Footer */}
       <Footer />
     </div>
   );

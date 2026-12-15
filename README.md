@@ -1,37 +1,19 @@
-# Quantan — Premium Website (static, no build step)
+# Quantan — Next.js
 
-Open `index.html` in a browser. Koi npm install / build ki zaroorat nahi.
-Hosting: poora folder kisi bhi hosting (Netlify, Vercel, cPanel, GitHub Pages) par upload kar do.
+Static site converted to Next.js (App Router). `app/premium.css` is the original stylesheet, unchanged.
 
-## Folder structure
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build && npm start
 
-```
-quantan-premium/
-├── index.html          Home (hero scroll animation, horizontal scroll, ROI, FAQ ...)
-├── partner.html        Partner programme + earnings calculator
-├── store.html          Spark / Pro / Ultra + spec comparison table
-├── contact.html        Contact form + details
-└── assets/
-    ├── css/
-    │   └── premium.css     Poora design system (colours :root me, type, sections, responsive)
-    ├── js/
-    │   ├── scroll.js       Smooth scroll engine (pinned scenes, left/right slides, horizontal scroll, drift rows)
-    │   ├── ui.js           Intro curtain, header, menu, FAQ, counters
-    │   ├── data.js         Products, kiosk locations  ← content yahin se edit karo
-    │   ├── models.js       Spark/Pro/Ultra tabs
-    │   ├── roi.js          Earnings calculator
-    │   ├── locations.js    City filter + kiosk list
-    │   └── contact.js      Form validation
-    └── images/
-        └── kiosk-pro.png / .webp
-```
+## Pages
+/ · /store · /partner · /contact (original) — /login · /signup · /cart · /checkout (new)
 
-## Palette (premium.css → :root)
-Night `#0D1207` · Forest `#151D0C` · Olive `#59602F` · Lime `#C6D378` · Ivory `#F6F2E6` · Paper `#ECE5D1`
-Fonts: Bricolage Grotesque (headlines) + Manrope (body) — Google Fonts
+## Content to edit
+- `lib/data.js` — products (incl. numeric `priceNum`), locations, calculator costs
+- `app/extras.css` — styles for the new pages only
 
-## Client ko replace karna hai
-- Stats (120+ kiosks, 18+ cities, 850K+ pages) — original project me placeholders the. `index.html` (Numbers section).
-- Testimonials: sirf Prashant Wankhede wala real tha; baaki 2 placeholders.
-- Kiosk photos: abhi teeno models ke liye same image hai. Spark / Ultra ki alag photo daalo.
-- Contact form abhi sirf front-end hai — email / backend se jodna hoga (`contact.js`).
+## Demo backend (replace before going live)
+- `lib/auth.js` — accounts are kept in the browser's localStorage (PBKDF2-hashed passwords). Swap signup/login/logout/getSession for your API.
+- `lib/cart.js` `placeOrder()` — orders are saved in localStorage only. Send them to your API / payment gateway here.
+- Contact form is still front-end only, as before (`components/ContactForm.jsx`).

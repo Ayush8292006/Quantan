@@ -1,63 +1,43 @@
-import React, { useEffect } from 'react';
-import HeroSection from '../sections/HeroSection';
-import TrustBarSection from '../sections/TrustBarSection';
-import ProblemVsQuantanSection from '../sections/ProblemVsQuantanSection';
-import HowItWorksSection from '../sections/HowItWorksSection';
-import Kiosk3DExplodedSection from '../sections/Kiosk3DExplodedSection';
-import WhyQuantanSection from '../sections/WhyQuantanSection';
-import CompetitorCompareSection from '../sections/CompetitorCompareSection';
-import NumbersSection from '../sections/NumbersSection';
-import TestimonialsSection from '../sections/TestimonialsSection';
-import LocationsSection from '../sections/LocationsSection';
-import EarnWithQuantanSection from '../sections/EarnWithQuantanSection';
-import FaqSection from '../sections/FaqSection';
-import FinalCtaSection from '../sections/FinalCtaSection';
+import React, { useRef } from 'react'
+import { useFadeIns, usePageTitle } from '@/hooks/useGsap'
+import Marquee from '@/components/Marquee'
+import Hero from '@/sections/Hero'
+import Manifesto from '@/sections/Manifesto'
+import HowItWorks from '@/sections/HowItWorks'
+import KioskShowcase from '@/sections/KioskShowcase'
+import UseCases from '@/sections/UseCases'
+import Why from '@/sections/Why'
+import Compare from '@/sections/Compare'
+import Numbers from '@/sections/Numbers'
+import Locations from '@/sections/Locations'
+import Testimonials from '@/sections/Testimonials'
+import EarnSection from '@/sections/EarnSection'
+import FaqSection from '@/sections/FaqSection'
+import FinalCta from '@/sections/FinalCta'
 
 export default function HomePage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const ref = useRef(null)
+  usePageTitle("Quantan — India's Print ATM | Self-Service Printing Kiosks")
+  useFadeIns(ref)
 
   return (
-    <main className="min-h-screen">
-      {/* 1. Hero with Real WebGL 3D Interactive Kiosk */}
-      <HeroSection />
-
-      {/* 2. Trust Bar */}
-      <TrustBarSection />
-
-      {/* 3. The Problem vs Quantan */}
-      <ProblemVsQuantanSection />
-
-      {/* 4. How It Works (Scroll-Driven Interactive Journey) */}
-      <HowItWorksSection />
-
-      {/* 5. 3D Architectural Hardware Breakdown (Physical Layer Exploded View) */}
-      <Kiosk3DExplodedSection />
-
-      {/* 6. Why Quantan (Grounded Bento Grid) */}
-      <WhyQuantanSection />
-
-      {/* 7. Competitor Comparison Battlecard (vs QwikPrint & PrintBuddy) */}
-      <CompetitorCompareSection />
-
-      {/* 8. Numbers that Build Trust (Power Navy Section) */}
-      <NumbersSection />
-
-      {/* 9. Testimonials Wall of Trust */}
-      <TestimonialsSection />
-
-      {/* 10. Where You'll Find Us + Interactive Map */}
-      <LocationsSection />
-
-      {/* 11. Earn with Quantan (ROI Calculator) */}
-      <EarnWithQuantanSection />
-
-      {/* 12. FAQ */}
+    <main ref={ref}>
+      <Hero />
+      <div className="border-y hairline py-6 md:py-8">
+        <Marquee items={['Scan', 'Upload', 'Pay', 'Print']} className="display text-[clamp(48px,8vw,128px)] leading-none" />
+      </div>
+      <Manifesto />
+      <HowItWorks />
+      <KioskShowcase />
+      <UseCases />
+      <Why />
+      <Compare />
+      <Numbers />
+      <Locations />
+      <Testimonials />
+      <EarnSection />
       <FaqSection />
-
-      {/* 13. Final CTA */}
-      <FinalCtaSection />
+      <FinalCta />
     </main>
-  );
+  )
 }

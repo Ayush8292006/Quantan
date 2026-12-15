@@ -1,0 +1,87 @@
+/* ==========================================================
+   pages.css — inner pages: partner, store, contact
+   ========================================================== */
+
+/* ---------- Page header ---------- */
+.phead { position: relative; padding: calc(var(--header-h) + clamp(60px, 9vw, 130px)) 0 clamp(60px, 8vw, 120px); background: var(--cream); overflow: hidden; }
+.phead__grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 40px; align-items: end; }
+.phead h1 { margin: 24px 0 28px; }
+.phead__art { position: relative; display: grid; place-items: center; min-height: 360px; }
+.phead__art::before { content: ""; position: absolute; width: min(380px, 80%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--olive-soft), var(--olive) 55%, var(--olive-deep)); }
+.phead__art img { position: relative; height: 420px; filter: drop-shadow(0 34px 30px rgba(20,17,15,.3)); }
+.phead__chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+
+/* ---------- Partner: journey steps ---------- */
+.journey { display: grid; gap: clamp(16px, 2vw, 26px); margin-top: clamp(40px, 5vw, 80px); }
+.jrow { display: grid; grid-template-columns: 120px 1fr 1.2fr; gap: clamp(20px, 3vw, 50px); align-items: center; padding: clamp(26px, 3vw, 44px) clamp(24px, 3.4vw, 52px); border-radius: var(--radius-lg); background: var(--ivory); border: 1px solid var(--line); }
+.jrow:nth-child(even) { background: var(--olive-deep); color: var(--ivory); border-color: transparent; }
+.jrow__n { font-family: var(--font-display); font-size: clamp(3.4rem, 6vw, 5.4rem); line-height: 1; opacity: .35; }
+.jrow h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+.jrow small { display: block; margin-top: 8px; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--olive); }
+.jrow:nth-child(even) small { color: var(--sand); }
+.jrow p { color: var(--muted); }
+.jrow:nth-child(even) p { color: rgba(251,248,241,.72); }
+
+/* ---------- Benefits grid ---------- */
+.bgrid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: clamp(40px, 5vw, 80px); }
+.bgrid > div { padding: clamp(28px, 3.2vw, 46px) clamp(16px, 2vw, 32px) clamp(28px, 3.2vw, 46px) 0; border-bottom: 1px solid var(--line); }
+.bgrid > div:not(:nth-child(3n+1)) { padding-left: clamp(18px, 2.4vw, 36px); border-left: 1px solid var(--line); }
+.bgrid h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); margin: 14px 0 10px; }
+.bgrid p { color: var(--muted); font-size: .96rem; }
+.bgrid .ico { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--olive); color: var(--ivory); font-family: var(--font-display); font-size: 1.2rem; }
+
+/* ---------- Store: product cards + table ---------- */
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(40px, 5vw, 70px); }
+.pcard { position: relative; border-radius: var(--radius-lg); padding: clamp(24px, 2.6vw, 38px); background: var(--ivory); border: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; transition: transform .8s var(--ease); }
+.pcard:hover { transform: translateY(-8px); }
+.pcard--hot { background: var(--olive-deep); color: var(--ivory); border-color: transparent; }
+.pcard__img { display: grid; place-items: center; height: 340px; margin: 14px -10px 22px; border-radius: 24px; background: var(--beige); position: relative; }
+.pcard--hot .pcard__img { background: rgba(251,248,241,.08); }
+.pcard__img img { height: 300px; filter: drop-shadow(0 26px 22px rgba(20,17,15,.3)); transition: transform 1s var(--ease); }
+.pcard:hover .pcard__img img { transform: scale(1.05) translateY(-4px); }
+.pcard h3 { font-size: 2.2rem; }
+.pcard .tag { color: var(--muted); margin: 8px 0 22px; font-size: .95rem; }
+.pcard--hot .tag { color: rgba(251,248,241,.7); }
+.pcard__price { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; margin-bottom: 4px; }
+.pcard__emi { font-size: .82rem; opacity: .65; margin-bottom: 26px; }
+.pcard .btn { margin-top: auto; justify-content: space-between; }
+.pcard--hot .btn { --bg: var(--ivory); --fg: var(--ink); --bd: var(--ivory); }
+.pcard--hot .btn:hover { color: var(--ivory); }
+.pcard .chip { position: absolute; top: 24px; left: 24px; z-index: 1; }
+
+.cmp-table { width: 100%; border-collapse: collapse; margin-top: clamp(30px, 4vw, 60px); font-size: .96rem; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 20px 18px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp-table thead th { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; border-bottom: 1px solid var(--ink); }
+.cmp-table tbody th { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); width: 22%; padding-top: 24px; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 760px; }
+
+.included { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+.included li { padding: 20px 22px; border-radius: 18px; background: var(--cream); display: flex; gap: 14px; align-items: flex-start; font-size: .94rem; }
+.included li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--olive); }
+
+/* ---------- Contact ---------- */
+.cgrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 110px); align-items: start; }
+.cinfo { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.cinfo a, .cinfo div { display: block; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding .6s var(--ease); }
+.cinfo a:hover { padding-left: 16px; }
+.cinfo small { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--olive); margin-bottom: 6px; }
+.cinfo b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.15; }
+.cform { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 58px); display: grid; gap: 26px; }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.cok { background: var(--olive-deep); color: var(--ivory); border-radius: var(--radius-lg); padding: clamp(36px, 5vw, 70px); }
+.cok h3 { margin: 16px 0; }
+
+@media (max-width: 960px) {
+  .phead__grid, .cgrid { grid-template-columns: 1fr; }
+  .phead__art { min-height: 300px; } .phead__art img { height: 320px; }
+  .jrow { grid-template-columns: 1fr; gap: 12px; }
+  .bgrid, .pgrid, .included { grid-template-columns: 1fr; }
+  .bgrid > div:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) { .cform__row { grid-template-columns: 1fr; } }
+
+/* Page headline sizing so long lines don't wrap awkwardly */
+.phead h1.h-xl { font-size: clamp(3rem, 7.2vw, 7.4rem); }
+.phead h1 .line > span { white-space: nowrap; }
+@media (max-width: 560px) { .phead h1 .line > span { white-space: normal; } }

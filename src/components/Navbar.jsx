@@ -1,207 +1,126 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, MapPin, Sparkles, MessageSquare, Volume2, VolumeX } from 'lucide-react';
-import QuantanLogo from './QuantanLogo';
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { getLenis } from '@/lib/smoothScroll'
+import Logo from './Logo'
+import Button from './Button'
+
+const LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/store', label: 'Kiosks' },
+  { to: '/partner', label: 'Partner' },
+  { to: '/contact', label: 'Contact' },
+]
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const bar = useRef(null)
+  const menu = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
+  const { pathname } = useLocation()
 
+  // hide on scroll down, show on scroll up
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate(self) {
+        setSolid(self.scroll() > 40)
+        if (self.scroll() < 120) return gsap.to(bar.current, { yPercent: 0, duration: 0.5 })
+        gsap.to(bar.current, { yPercent: self.direction > 0 ? -110 : 0, duration: 0.5, ease: 'power3.out', overwrite: true })
+      },
+    })
+    return () => st.kill()
+  }, [])
 
-      if (currentScrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+  useEffect(() => setOpen(false), [pathname])
 
-      // Hide on scroll down, show on scroll up smoothly
-      if (currentScrollY > 150) {
-        if (currentScrollY > lastScrollY && !mobileMenuOpen) {
-          setIsVisible(false);
-        } else {
-          setIsVisible(true);
-        }
-      } else {
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY, mobileMenuOpen]);
-
-  // Close mobile menu on route change
+  // mobile menu open/close
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  const navLinks = [
-    { name: 'How It Works', path: '/#how-it-works' },
-    { name: 'Features', path: '/#why-quantan' },
-    { name: 'Compare', path: '/#compare' },
-    { name: 'Find Kiosk', path: '/#locations' },
-    { name: 'Partner & ROI', path: '/partner' },
-    { name: 'Quantan Store', path: '/store', isBadge: 'NEW' },
-    { name: 'Contact', path: '/contact' },
-  ];
+    const items = menu.current.querySelectorAll('[data-m]')
+    if (open) {
+      getLenis()?.stop()
+      document.body.style.overflow = 'hidden'
+      gsap.to(menu.current, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power4.inOut' })
+      gsap.fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.07, delay: 0.3, ease: 'power4.out' })
+    } else {
+      getLenis()?.start()
+      document.body.style.overflow = ''
+      gsap.to(menu.current, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'power4.inOut' })
+    }
+  }, [open])
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isVisible ? 'translate-y-0' : '-translate-y-full'
-        } ${
-          isScrolled
-            ? 'bg-white/90 backdrop-blur-xl border-b border-black/10 py-2.5 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.07)]'
-            : 'bg-transparent py-4'
+        ref={bar}
+        className={`fixed inset-x-0 top-0 z-[80] transition-colors duration-500 ${
+          solid && !open ? 'bg-ink/75 backdrop-blur-xl border-b border-bone/10' : 'border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
-          
-          {/* Brand Logo */}
-          <Link to="/" className="group flex items-center shrink-0">
-            <QuantanLogo size="default" />
+        <div className="wrap flex h-[76px] items-center justify-between">
+          <Link to="/" aria-label="Quantan home" className="relative z-[90]">
+            <Logo />
           </Link>
 
-          {/* Desktop Nav Links — Responsive spacing and nowrap */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 bg-black/[0.03] border border-black/5 rounded-full px-2 py-1 xl:px-2.5 xl:py-1.5 shrink-0">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-
-              return (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`relative text-[11px] xl:text-xs font-semibold px-2 xl:px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? 'text-ink bg-white shadow-sm'
-                      : 'text-zinc-600 hover:text-ink hover:bg-white/70'
-                  }`}
-                >
-                  <span className="flex items-center gap-1 xl:gap-1.5">
-                    <span>{link.name}</span>
-                    {link.isBadge && (
-                      <span className="text-[8px] xl:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white shadow-sm">
-                        {link.isBadge}
-                      </span>
-                    )}
-                  </span>
-                </Link>
-              );
-            })}
+          <nav className="hidden items-center gap-10 md:flex">
+            {LINKS.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                className={({ isActive }) =>
+                  `relative text-[15px] transition-colors duration-300 hover:text-bone ${isActive ? 'text-bone' : 'text-bone/60'}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    {l.label}
+                    <span className={`absolute -bottom-1.5 left-0 h-px bg-aqua transition-all duration-500 ease-premium ${isActive ? 'w-full' : 'w-0'}`} />
+                  </>
+                )}
+              </NavLink>
+            ))}
           </nav>
 
-          {/* Right Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-            <Link
-              to="/#locations"
-              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-zinc-700 hover:text-ink px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
-            >
-              <MapPin className="w-3.5 h-3.5 text-q-blue shrink-0" />
-              <span>Locate ATM</span>
-            </Link>
-
-            <Link
-              to="/store"
-              className="relative group overflow-hidden rounded-full p-[1.5px] transition-transform duration-200 active:scale-95 shrink-0"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-q-orange via-q-pink to-q-purple rounded-full animate-pulse-subtle" />
-              <span className="relative flex items-center gap-1.5 px-3.5 xl:px-4 py-2 rounded-full bg-ink text-white text-xs font-black tracking-tight group-hover:bg-opacity-90 transition-all whitespace-nowrap">
-                <span>Own a Kiosk</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-              </span>
-            </Link>
+          <div className="hidden md:block">
+            <Button to="/contact">Book a kiosk</Button>
           </div>
 
-          {/* Mobile Menu Hamburger */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            className="lg:hidden p-2 rounded-2xl text-ink bg-black/5 hover:bg-black/10 transition-colors"
+            onClick={() => setOpen(!open)}
+            className="relative z-[90] grid h-11 w-11 place-items-center md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <span className={`absolute h-px w-6 bg-bone transition-transform duration-500 ease-premium ${open ? 'rotate-45' : '-translate-y-1.5'}`} />
+            <span className={`absolute h-px w-6 bg-bone transition-transform duration-500 ease-premium ${open ? '-rotate-45' : 'translate-y-1.5'}`} />
           </button>
         </div>
-
-        {/* Shimmering Bottom Gradient Border when scrolled */}
-        {isScrolled && (
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-q-orange via-q-pink to-q-purple opacity-40 pointer-events-none" />
-        )}
       </header>
 
-      {/* Mobile Drawer Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-white/98 backdrop-blur-2xl lg:hidden flex flex-col pt-24 pb-8 px-5 overflow-y-auto"
-          >
-            <div className="flex flex-col gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-3">
-                Navigation
-              </span>
-
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-3 px-4 rounded-2xl text-base font-bold text-ink bg-mist hover:bg-q-pink/10 hover:text-q-magenta transition-all"
-                >
-                  <span>{link.name}</span>
-                  {link.isBadge ? (
-                    <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-q-orange to-q-pink text-white">
-                      {link.isBadge}
-                    </span>
-                  ) : (
-                    <ArrowUpRight className="w-4 h-4 text-zinc-400" />
-                  )}
-                </Link>
-              ))}
-
-              <div className="h-px bg-zinc-200 my-3" />
-
-              <div className="flex flex-col gap-3">
-                <Link
-                  to="/store"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gradient-to-r from-q-orange via-q-pink to-q-purple text-white text-base font-bold shadow-lg"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Start Your Kiosk Business</span>
-                </Link>
-
-                <a
-                  href="https://wa.me/918805270104"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl border-2 border-black text-ink text-sm font-bold bg-white"
-                >
-                  <MessageSquare className="w-4 h-4 text-emerald-600" />
-                  <span>Chat on WhatsApp (+91 88052 70104)</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-auto pt-6 border-t border-zinc-200 text-center text-xs text-zinc-500">
-              <p className="font-bold text-ink">Quantan Innovations Pvt. Ltd.</p>
-              <p className="mt-0.5 text-zinc-400">India's Smart Self-Service Printing Kiosks</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* mobile overlay */}
+      <div
+        ref={menu}
+        style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+        className="fixed inset-0 z-[70] flex flex-col justify-between bg-ink-2 px-[var(--gutter)] pb-10 pt-28 md:hidden"
+      >
+        <nav className="flex flex-col gap-2">
+          {LINKS.map((l, i) => (
+            <span key={l.to} className="line">
+              <Link data-m to={l.to} className="line-inner display flex items-baseline gap-4 text-[56px]">
+                <span className="eyebrow">0{i + 1}</span>
+                {l.label}
+              </Link>
+            </span>
+          ))}
+        </nav>
+        <div className="space-y-2 text-bone/60">
+          <p className="eyebrow">Talk to us</p>
+          <a href="tel:+918805270104" className="block text-xl text-bone">+91 88052 70104</a>
+          <a href="mailto:contact@quantan.in" className="block">contact@quantan.in</a>
+        </div>
+      </div>
     </>
-  );
+  )
 }

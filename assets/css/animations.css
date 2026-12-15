@@ -1,0 +1,58 @@
+/* ==========================================================
+   animations.css — scroll reveals, scrub helpers, horizontal scroll
+   Everything is gated behind html.js so the site is readable without JS.
+   ========================================================== */
+
+/* ---------- Directional reveals (left / right / up / scale) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity 1s var(--ease) var(--d, 0s), transform 1.3s var(--ease) var(--d, 0s), clip-path 1.3s var(--ease) var(--d, 0s);
+  will-change: transform, opacity;
+}
+.js [data-reveal="left"]  { transform: translate3d(-9vw, 0, 0); }
+.js [data-reveal="right"] { transform: translate3d(9vw, 0, 0); }
+.js [data-reveal="up"]    { transform: translate3d(0, 56px, 0); }
+.js [data-reveal="scale"] { transform: scale(0.92); }
+.js [data-reveal="fade"]  { transform: none; }
+.js [data-reveal="wipe"]  { opacity: 1; clip-path: inset(0 100% 0 0); }
+.js [data-reveal="wipe-up"] { opacity: 1; clip-path: inset(100% 0 0 0); }
+.js [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* Line mask: each .line > span rises out of its own mask */
+.lines .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.js .lines .line > span { display: block; transform: translateY(112%); transition: transform 1.2s var(--ease) calc(var(--i, 0) * 0.09s + var(--d, 0s)); }
+.js .lines.is-in .line > span { transform: none; }
+
+/* Image mask: wipe + slow zoom settle */
+.mask { overflow: hidden; position: relative; }
+.js .mask > img, .js .mask > .mask__in { transform: scale(1.25); transition: transform 1.8s var(--ease); }
+.js .mask.is-in > img, .js .mask.is-in > .mask__in { transform: none; }
+
+/* ---------- Scroll-scrubbed word colouring ---------- */
+.words .w { opacity: calc(0.16 + var(--o, 1) * 0.84); display: inline-block; white-space: pre; }
+.js .words .w { transition: opacity 0.25s linear; }
+
+/* ---------- Scrub sections: JS writes --p (0 → 1) on the element ---------- */
+[data-scrub] { --p: 0; }
+
+/* ---------- Horizontal scroll (vertical scroll drives left movement) ---------- */
+.hs { position: relative; }
+.hs__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.hs__track { display: flex; gap: clamp(20px, 3vw, 48px); padding-inline: var(--gutter); width: max-content; transform: translate3d(calc(var(--hx, 0) * -1px), 0, 0); will-change: transform; }
+.hs__bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 44px; height: 2px; background: var(--line); }
+.hs__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: var(--olive); }
+.on-dark .hs__bar { background: var(--line-light); } .on-dark .hs__bar i { background: var(--sand); }
+
+@media (max-width: 860px) {
+  .hs { height: auto !important; }
+  .hs__sticky { position: static; height: auto; overflow: visible; padding-block: 20px; }
+  .hs__track { width: auto; transform: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; scrollbar-width: none; }
+  .hs__track::-webkit-scrollbar { display: none; }
+  .hs__track > * { scroll-snap-align: start; }
+  .hs__bar { display: none; }
+}
+
+/* Reduced motion: show everything immediately */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js .lines .line > span, .js .mask > img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}

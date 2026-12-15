@@ -348,3 +348,62 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .cl--dot{padding-right:.14em;margin-right:-.14em;font-weight:600}
 .curtain__bot{align-items:center}
 .curtain__count{font-family:var(--f-b);font-size:13px;font-weight:600;letter-spacing:.14em;line-height:1;color:rgba(246,242,230,.7)}
+
+/* ===== v5 — phones & small tablets: normal, light, professional (no pinned/scrubbed animation) ===== */
+@media (max-width:900px){
+  .grain::after,.hero::after{display:none}
+  .step,.roi__controls,.roi__out,.chip,.models__price,.callout{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .header__in{background:rgba(13,18,7,.9)}
+  /* simple fade-up reveals */
+  .js [data-reveal],.js [data-reveal=left],.js [data-reveal=right],.js [data-reveal=up],.js [data-reveal=scale]{transform:translateY(22px);transition:opacity .7s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+  .js [data-reveal].is-in{transform:none}
+  .js .line>span{transform:none!important;transition:none!important}
+  .slide-l,.slide-r{transform:none!important;opacity:1!important}
+
+  /* hero: static stack */
+  .hero{height:auto}
+  .hero__stage{position:relative;height:auto;min-height:100svh;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:flex-start;padding:112px var(--gut) 48px;overflow:hidden;--kh:auto}
+  .hero__stage::before,.hero__floor,.hero__hint{display:none}
+  .hero__bg{inset:0;transform:none!important;translate:none!important}
+  .hero__eyebrow,.hero__title,.hero__kiosk,.hero__lead,.hero__meta,.callout{position:relative!important;inset:auto!important;translate:none!important;transform:none!important;opacity:1!important;animation:none!important}
+  .hero__eyebrow{order:1;width:100%;text-align:center}
+  .hero__title{order:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 0 0;font-size:clamp(54px,17vw,96px);line-height:.92;text-align:center;pointer-events:auto}
+  .hw--l,.hw--r{transform:none!important;opacity:1!important;animation:none!important;justify-self:auto;text-align:center}
+  .hero__gap{display:none}
+  .hero__kiosk{order:3;height:auto;width:min(58vw,280px);margin:20px auto 4px}
+  .hero__lead{order:4;width:100%;max-width:none;text-align:center;margin-top:18px}
+  .hero__lead p{font-size:16px;margin-bottom:20px}.hero__lead .btns{justify-content:center}
+  .callout{order:5;width:calc(50% - 8px);margin-top:26px;padding:14px 0 0;max-width:none}
+  .callout::after{display:none}
+  .callout--r{text-align:left}.callout--r b,.callout--r small{margin-left:0}
+  .callout b{font-size:16px}.callout span{display:block;font-size:13px;margin-top:4px}
+  .hero__meta{order:6;display:block;width:100%;text-align:center;margin-top:34px}
+  .hero__meta strong{font-size:56px}
+
+  /* statement */
+  .statement{height:auto}
+  .statement__stick{position:static;height:auto;display:block;padding:80px 0;background:radial-gradient(60% 50% at 90% 0,rgba(89,96,47,.4),transparent 70%)}
+  .statement__text{font-size:clamp(28px,8vw,42px);max-width:none}
+  .statement__text em{color:var(--lime);opacity:1}
+
+  /* how it works: vertical cards instead of horizontal scroll */
+  .how{height:auto!important}
+  .hs__sticky{position:static;height:auto;overflow:visible;display:block}
+  .hs__track{width:auto;flex-direction:column;transform:none!important;padding:80px var(--gut);gap:16px}
+  .how__intro,.how__end{width:auto;padding-right:0}
+  .step{width:auto;min-height:0;gap:40px}
+  .hs__bar{display:none}
+
+  /* drift rows -> tidy wrapped list */
+  .drift{padding:64px 0}
+  .drift__row{width:auto;flex-wrap:wrap;white-space:normal;transform:none!important;font-size:clamp(28px,8.5vw,44px);gap:0 .5em;padding:0 var(--gut);line-height:1.18}
+  .drift__row:not(.drift__row--2) span:nth-last-child(-n+2){display:none}
+  .drift__row--2 span:nth-last-child(-n+3){display:none}
+  .drift__row--2{margin-top:.3em}
+
+  /* final CTA: static dark block */
+  .final{height:auto;background:var(--night);color:var(--ivory)}
+  .final__stick{position:static;height:auto;display:block;padding:96px 0}
+  .final__disc{display:none}
+  .final .eyebrow{color:var(--lime)}
+}

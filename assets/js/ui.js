@@ -14,7 +14,7 @@
     if (seen || reduce) { root.classList.add("no-curtain", "intro-done"); }
     else {
       document.body.style.overflow = "hidden";
-      const count = $(".curtain__count", curtain), D = 1700, t0 = performance.now();
+      const count = $(".curtain__count", curtain), D = matchMedia("(max-width:900px)").matches ? 1100 : 1700, t0 = performance.now();
       const finish = () => setTimeout(() => {
         curtain.classList.add("is-done"); root.classList.add("intro-done");
         document.body.style.overflow = "";

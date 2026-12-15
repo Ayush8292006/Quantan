@@ -3,6 +3,7 @@
    .hs horizontal track | .words word-by-word | [data-drift] rows | [data-parallax] | [data-reveal] */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lite = matchMedia("(max-width:900px)").matches; // phones/tablets: static layout, no scroll-scrubbing
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
@@ -15,6 +16,8 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach((e) => io.observe(e));
   }
+
+  if (lite) return; // mobile: plain flowing page, only gentle fade-ins above
 
   /* split words */
   const wordBlocks = $$(".words").map((el) => {
